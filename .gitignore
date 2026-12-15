@@ -1,0 +1,16 @@
+# Credentials & Environment Variables
+.env
+.env.local
+*.pem
+*.key
+credentials.json
+
+# Local Tooling & QA Artifacts
+.playwright-mcp/
+.impeccable/
+
+# OS & Editor Metadata
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

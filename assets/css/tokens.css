@@ -1,0 +1,114 @@
+/*
+PROGRAM NAME: tokens.css
+DESCRIPTION: Design tokens, typography, and custom surface rules for Alas Dose.
+AUTHOR: Prudenciado, Rhona-Mae
+DATE COMPILED: Dec. 15, 2026
+
+================================================================================
+     DATE                      DESCRIPTION                    PROGRAMMER NAME   
+================================================================================
+  12/15/2026     Created custom CSS tokens and typography          RMP          
+================================================================================
+*/
+
+:root {
+  --ad-forest: #0d3329;
+  --ad-forest-deep: #08231c;
+  --ad-forest-soft: #16493b;
+  --ad-crema: #f4efe6;
+  --ad-bone: #faf7f2;
+  --ad-espresso: #1b1917;
+  --ad-muted: #5c554c;
+  --ad-rule: #d8cfc0;
+  --ad-brass: #9a5806;
+  --ad-brass-bg: #fef3c7;
+  --ad-brass-border: #e5b869;
+  --ad-emerald: #146c43;
+  --ad-emerald-bg: #dcfce7;
+  --ad-emerald-border: #86efac;
+  --ad-crimson: #9e1c1c;
+  --ad-crimson-bg: #fee2e2;
+  --ad-crimson-border: #fca5a5;
+  --ad-gold: #c99a49;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--ad-crema);
+    color: var(--ad-espresso);
+    font-family: "Figtree", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background-color: var(--ad-crema);
+    color: var(--ad-espresso);
+    caret-color: var(--ad-forest);
+  }
+
+  ::selection {
+    background-color: var(--ad-forest);
+    color: var(--ad-crema);
+  }
+}
+
+.font-display {
+  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  letter-spacing: -0.025em;
+}
+
+.font-mono-tabular {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.ad-card {
+  background-color: var(--ad-bone);
+  border: 1px solid var(--ad-rule);
+  box-shadow: 0 2px 10px -4px rgba(13, 51, 41, 0.08);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms ease;
+}
+
+.ad-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--ad-forest-soft);
+  box-shadow: 0 12px 24px -12px rgba(13, 51, 41, 0.18);
+}
+
+.ad-card--soldout {
+  background-color: #f1ece2;
+  border-color: #ded6c8;
+}
+
+.ad-card--soldout:hover {
+  transform: none;
+  border-color: #cfc5b4;
+  box-shadow: 0 2px 10px -4px rgba(13, 51, 41, 0.06);
+}
+
+.ad-focus:focus-visible {
+  outline: 2px solid var(--ad-gold);
+  outline-offset: 2px;
+}
+
+/* Custom scrollbar aligned to forest & crema palette */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--ad-crema);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #bdb3a2;
+  border-radius: 9999px;
+  border: 2px solid var(--ad-crema);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ad-forest-soft);
+}
