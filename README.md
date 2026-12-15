@@ -1,4 +1,4 @@
-# Alas Dose — Dynamic PHP Catalog
+# Alas Dose: Dynamic PHP Catalog
 
 > A server-rendered specialty coffee house and roastery menu built with PHP 8, modular layout partials, Tailwind CSS v4 Play CDN, and custom CSS design tokens.
 
@@ -19,7 +19,8 @@ Alas Dose is a dynamic, server-rendered catalog application inspired by modern s
 ## Engineering Decisions
 - **Server-Side Rendering Only:** All menu filtering (`$_GET['category']`), currency formatting, inventory totals, and stock status badges execute strictly on the server so `View Page Source (Ctrl + U)` displays clean, standards-compliant HTML with zero raw PHP tags.
 - **Modular Layout Partials:** Shared `<head>`, navigation, and footer markup reside in `partials/header.php` and `partials/footer.php`, loaded via `require __DIR__ . '/partials/...'` for reliable relative path resolution across environments.
-- **XSS-Safe Dynamic Output:** Every dynamic field and query-string parameter is sanitized with `htmlspecialchars(..., ENT_QUOTES, 'UTF-8')` and validated against an allowlist of catalog categories.
+- **Server-Side Filtering & Scoped Summaries:** Supports `?category=` and `?available=1` query filters validated against an explicit allowlist, dynamically recalculating the top inventory summary to match the active view and displaying a clear notice on unrecognized category names.
+- **Responsive Design & Accessibility:** 44px minimum touch targets on filter controls, semantic HTML5 landmarks, `aria-current="page"` navigation states, and dimmed/dashed styling for sold-out offerings.
 
 ## Key Features
 - **Dynamic Multidimensional Catalog:** Nine curated drinks and pastries (`Espresso Bar`, `Cold Craft`, `Tea & Matcha`, `Bakery`) rendered via a single `foreach` loop.

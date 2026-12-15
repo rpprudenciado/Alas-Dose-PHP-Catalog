@@ -9,11 +9,13 @@ DATE COMPILED: Dec. 15, 2026
      DATE                      DESCRIPTION                    PROGRAMMER NAME   
 ================================================================================
   12/15/2026         Created shared PHP header partial             RMP          
+  12/15/2026      Updated nav pills to 44px touch-target height    RMP          
 ================================================================================
 */
 
-$pageTitle = $pageTitle ?? 'Alas Dose — Craft Coffee & Roastery Catalog';
+$pageTitle = $pageTitle ?? 'Alas Dose | Craft Coffee & Roastery Catalog';
 $activeCategory = $activeCategory ?? 'All';
+$onlyAvailable = $onlyAvailable ?? false;
 $categories = $categories ?? ['All', 'Espresso Bar', 'Cold Craft', 'Tea & Matcha', 'Bakery'];
 ?>
 <!doctype html>
@@ -41,8 +43,8 @@ $categories = $categories ?? ['All', 'Espresso Bar', 'Cold Craft', 'Tea & Matcha
 
   <header class="bg-[#0d3329] text-[#f4efe6] border-b border-[#1f5143]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-wrap items-center justify-between gap-4 py-4">
-        <a href="index.php" class="inline-flex items-center gap-3 ad-focus rounded-md group">
+      <div class="flex flex-wrap items-center justify-between gap-4 py-3.5">
+        <a href="index.php" class="inline-flex items-center gap-3 ad-focus rounded-md min-h-[44px] group">
           <span
             class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-[#16493b] border border-[#2c6e5b] text-[#e7c888] transition-transform duration-200 group-hover:scale-105"
             aria-hidden="true"
@@ -69,17 +71,24 @@ $categories = $categories ?? ['All', 'Espresso Bar', 'Cold Craft', 'Tea & Matcha
           </span>
         </a>
 
-        <nav aria-label="Menu category filter" class="flex flex-wrap items-center gap-1.5">
+        <nav aria-label="Menu category filter" class="flex flex-wrap items-center gap-2">
           <?php foreach ($categories as $categoryOption): ?>
             <?php
               $isActive = ($activeCategory === $categoryOption);
-              $href = $categoryOption === 'All'
-                ? 'index.php'
-                : 'index.php?category=' . urlencode($categoryOption);
+              $queryParams = [];
+              if ($categoryOption !== 'All') {
+                  $queryParams['category'] = $categoryOption;
+              }
+              if ($onlyAvailable) {
+                  $queryParams['available'] = '1';
+              }
+              $href = empty($queryParams)
+                  ? 'index.php'
+                  : 'index.php?' . http_build_query($queryParams);
             ?>
             <a
               href="<?php echo htmlspecialchars($href, ENT_QUOTES, 'UTF-8'); ?>"
-              class="ad-focus px-3.5 py-1.5 rounded-full text-sm font-medium transition-colors <?php echo $isActive
+              class="ad-focus inline-flex items-center min-h-[44px] px-4 rounded-full text-sm font-medium transition-colors <?php echo $isActive
                 ? 'bg-[#f4efe6] text-[#0d3329] font-semibold'
                 : 'text-[#d8e6e0] hover:bg-[#16493b] hover:text-white border border-transparent'; ?>"
               <?php echo $isActive ? 'aria-current="page"' : ''; ?>

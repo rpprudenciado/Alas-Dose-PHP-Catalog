@@ -8,6 +8,7 @@ DATE COMPILED: Dec. 15, 2026
      DATE                      DESCRIPTION                    PROGRAMMER NAME   
 ================================================================================
   12/15/2026     Created custom CSS tokens and typography          RMP          
+  12/15/2026     Refined static card states and sold-out style     RMP          
 ================================================================================
 */
 
@@ -17,6 +18,7 @@ DATE COMPILED: Dec. 15, 2026
   --ad-forest-soft: #16493b;
   --ad-crema: #f4efe6;
   --ad-bone: #faf7f2;
+  --ad-soldout: #efeae0;
   --ad-espresso: #1b1917;
   --ad-muted: #5c554c;
   --ad-rule: #d8cfc0;
@@ -67,26 +69,12 @@ DATE COMPILED: Dec. 15, 2026
   background-color: var(--ad-bone);
   border: 1px solid var(--ad-rule);
   box-shadow: 0 2px 10px -4px rgba(13, 51, 41, 0.08);
-  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 220ms ease;
-}
-
-.ad-card:hover {
-  transform: translateY(-2px);
-  border-color: var(--ad-forest-soft);
-  box-shadow: 0 12px 24px -12px rgba(13, 51, 41, 0.18);
 }
 
 .ad-card--soldout {
-  background-color: #f1ece2;
-  border-color: #ded6c8;
-}
-
-.ad-card--soldout:hover {
-  transform: none;
-  border-color: #cfc5b4;
-  box-shadow: 0 2px 10px -4px rgba(13, 51, 41, 0.06);
+  background-color: var(--ad-soldout);
+  border: 1px dashed #cfc5b4;
+  box-shadow: none;
 }
 
 .ad-focus:focus-visible {
@@ -104,7 +92,7 @@ DATE COMPILED: Dec. 15, 2026
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #bdb3a2;
+  background: #cfc5b4;
   border-radius: 9999px;
   border: 2px solid var(--ad-crema);
 }

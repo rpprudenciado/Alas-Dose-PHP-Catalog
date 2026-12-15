@@ -1,4 +1,4 @@
-# Alas Dose — Dynamic PHP Catalog
+# Alas Dose: Dynamic PHP Catalog
 
 ## Platform
 `web` (server-rendered PHP 8.x HTML document, responsive desktop and mobile viewports)
@@ -9,7 +9,7 @@
 - Tailwind CSS v4 Play CDN (`@tailwindcss/browser@4`) + custom CSS tokens (`assets/css/tokens.css`)
 
 ## Product Truth
-- **Brand:** Alas Dose — an independent Filipino-inspired specialty coffee house and reserve bar inspired by Starbucks, elevated into a sharper, craft-forward editorial menu experience.
+- **Brand:** Alas Dose, an independent Filipino-inspired specialty coffee house and reserve bar inspired by Starbucks, elevated into a sharper, craft-forward editorial menu experience.
 - **Primary User:** Walk-in cafe guests checking daily drink/bakery availability and prices, plus Web Programming (`WEBPROG`) reviewers inspecting server-rendered PHP output (`Ctrl + U` View Page Source).
 - **Core Capabilities:**
   - Server-rendered catalog of signature beverages and pastries stored in a multidimensional associative array in `index.php`.
